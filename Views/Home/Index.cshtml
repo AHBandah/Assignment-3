@@ -1,0 +1,43 @@
+@{ ViewData["Title"] = "Home"; }
+@section Styles {
+<style>
+    .welcome { background-color: #e9f2e8; text-align: center; }
+</style>
+}
+<section class="card welcome">
+    <h2 id="welcomeText" style="color: #24583f;">Find your next textbook</h2>
+    <div class="picture">
+        <img id="homePicture" src="~/images/books.svg" width="280" height="140" alt="Textbooks">
+        <span class="label">For students</span>
+    </div>
+    <p>Student Book Corner helps students find and share affordable used textbooks.</p>
+    <button type="button" onclick="changePicture()">Change picture</button>
+    <a class="button" asp-controller="Books" asp-action="Index">Browse books</a>
+    <p><a href="#benefits">See the benefits</a></p>
+</section>
+<article class="card" id="benefits">
+    <h2>Why use our website?</h2>
+    <ul id="benefitList">
+        <li>Save money on textbooks.</li>
+        <li>Find books for your courses.</li>
+        <li>Give used books a second life.</li>
+    </ul>
+    <button type="button" id="tipButton">Show another benefit</button>
+    <h3>How it works</h3>
+    <table>
+        <tr><th>Step</th><th>What to do</th></tr>
+        <tr><td>1</td><td>Create an account</td></tr>
+        <tr><td>2</td><td>Search or add a book</td></tr>
+        <tr><td>3</td><td>Manage your book listings</td></tr>
+    </table>
+</article>
+@section Scripts {
+<script>
+    document.getElementById("tipButton").addEventListener("click", function () {
+        var item = document.createElement("li");
+        item.textContent = "Help other students find course materials.";
+        document.getElementById("benefitList").appendChild(item);
+        this.disabled = true;
+    });
+</script>
+}

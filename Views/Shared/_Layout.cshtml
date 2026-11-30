@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Book Corner - @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+<header id="top">
+    <img src="~/images/logo.svg" width="160" height="80" alt="Student Book Corner logo" usemap="#projectmap">
+    <map name="projectmap">
+        <area shape="rect" coords="0,0,160,80" href="@Url.Action("About", "Home")" alt="About Student Book Corner">
+    </map>
+    <h1>Student Book Corner</h1>
+</header>
+<nav>
+    <a asp-controller="Home" asp-action="Index">Home</a>
+    <a asp-controller="Books" asp-action="Index">Books</a>
+    <a asp-controller="Home" asp-action="About">About Us</a>
+    <a asp-controller="Account" asp-action="Index">Account</a>
+    @if (Context.Session.GetInt32("StudentId") == null)
+    {
+        <a asp-controller="Account" asp-action="Login">Login</a>
+        <a asp-controller="Account" asp-action="Signup">Sign Up</a>
+    }
+    else
+    {
+        <span>Hello, @Context.Session.GetString("StudentName")</span>
+        <form asp-controller="Account" asp-action="Logout" method="post" class="navform">
+            <button type="submit">Logout</button>
+        </form>
+    }
+</nav>
+<main>
+    @RenderBody()
+</main>
+<footer>
+    <a href="#top">Back to top</a>
+    <p>Student Book Corner | CPIS-358</p>
+</footer>
+<script src="~/js/script.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

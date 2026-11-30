@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f0; color: #26332d; }
+header { background: #dceade; padding: 15px 6%; display: flex; align-items: center; gap: 18px; }
+header img { flex-shrink: 0; }
+nav { background: #24583f; padding: 12px 6%; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; position: relative; z-index: 3; color: white; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav span { margin-left: auto; }
+.navform { margin: 0; }
+.navform button { background: #eff4ed; color: #24583f; margin: 0; }
+main { max-width: 950px; margin: 24px auto; padding: 0 15px; min-height: 55vh; }
+.card { background: white; padding: 22px; margin-bottom: 18px; border: 1px solid #ccd7ce; border-radius: 8px; box-shadow: 0 3px 8px #00000015; overflow-x: auto; }
+.formcard { max-width: 480px; margin: 20px auto; }
+label { display: block; margin-top: 12px; margin-bottom: 4px; }
+input, select { width: 100%; padding: 9px; border: 1px solid #a9b5ae; border-radius: 4px; font: inherit; }
+button, .button { display: inline-block; margin: 12px 6px 4px 0; padding: 10px 15px; background: #24583f; color: white; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; font: inherit; }
+button:disabled { opacity: .6; cursor: default; }
+a { color: #24583f; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px; border: 1px solid #ccd7ce; text-align: left; }
+th { background: #e9f2e8; }
+td a { margin-right: 8px; }
+.picture { position: relative; display: inline-block; }
+.picture img { max-width: 100%; }
+.label { position: absolute; bottom: 6px; right: 0; z-index: 2; background: #24583f; color: white; padding: 5px 10px; }
+.error { color: #a01d1d; }
+.success { color: #24583f; }
+footer { text-align: center; padding: 20px; background: #dceade; }

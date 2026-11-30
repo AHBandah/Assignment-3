@@ -1,0 +1,39 @@
+@model List<Book>
+@{ ViewData["Title"] = "Books"; }
+<section class="card">
+    <h2>Available Books</h2>
+    <form asp-action="Index" method="get">
+        <label for="search">Search by title or author</label>
+        <input id="search" name="search" type="search" value="@ViewBag.Search">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+            @foreach (var subject in new[] { "All", "Programming", "Business", "Mathematics", "Other" })
+            {
+                <option value="@subject" selected="@(ViewBag.Subject == subject)">@subject</option>
+            }
+        </select>
+        <button type="submit">Search</button>
+        <a asp-action="Index" asp-route-subject="All">Show all</a>
+    </form>
+    <p><a class="button" asp-action="Create">Add Book</a></p>
+    <table>
+        <thead><tr><th>Title</th><th>Author</th><th>Subject</th><th>Price (SAR)</th><th>Actions</th></tr></thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td><td>@book.Author</td><td>@book.Subject</td><td>@book.Price.ToString("0.00")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@book.Id">Details</a>
+                        @if (Context.Session.GetInt32("StudentId") == book.OwnerId)
+                        {
+                            <a asp-action="Edit" asp-route-id="@book.Id">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@book.Id">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (Model.Count == 0) { <p>No books found. Add a book or try another search.</p> }
+</section>

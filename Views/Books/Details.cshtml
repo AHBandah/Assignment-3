@@ -1,0 +1,9 @@
+@model Book
+@{ ViewData["Title"] = "Book Details"; }
+<section class="card">
+    <h2>@Model.Title</h2>
+    <p>Author: @Model.Author</p>
+    <p>Subject: @Model.Subject</p>
+    <p>Price: @Model.Price.ToString("0.00") SAR</p>
+    <a asp-action="Index">Back to books</a>
+</section>

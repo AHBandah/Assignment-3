@@ -1,0 +1,21 @@
+@{ ViewData["Title"] = "Account"; }
+<section class="card">
+    <h2>Account Information</h2>
+    <h3>Session values</h3>
+    <p>Student name: @(ViewBag.StudentName ?? "Guest")</p>
+    <p>Login status: @(Context.Session.GetInt32("StudentId") == null ? "Not logged in" : "Logged in")</p>
+    <h3>Cookie values</h3>
+    <p>Preferred subject: @(ViewBag.PreferredSubject ?? "Not set")</p>
+    <form asp-action="Preference" method="post">
+        <label for="subject">Choose your preferred subject</label>
+        <select id="subject" name="subject">
+            @foreach (var subject in new[] { "All", "Programming", "Business", "Mathematics", "Other" })
+            {
+                <option value="@subject" selected="@(ViewBag.PreferredSubject == subject)">@subject</option>
+            }
+        </select>
+        <button type="submit">Save preference</button>
+    </form>
+    <form asp-action="ClearPreference" method="post"><button type="submit">Clear cookie</button></form>
+    <p>The preference is saved in your browser for 15 days and used when you browse books.</p>
+</section>

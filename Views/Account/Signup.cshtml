@@ -1,0 +1,19 @@
+@model SignupForm
+@{ ViewData["Title"] = "Sign Up"; }
+<section class="card formcard">
+    <h2>Sign Up</h2>
+    <form asp-action="Signup" method="post" onsubmit="return validateSignup()">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+        <label asp-for="Name"></label><input asp-for="Name" required maxlength="80">
+        <span asp-validation-for="Name" class="error"></span>
+        <label asp-for="Email"></label><input asp-for="Email" type="email" required>
+        <span asp-validation-for="Email" class="error"></span>
+        <label asp-for="Password"></label><input asp-for="Password" required minlength="8">
+        <span asp-validation-for="Password" class="error"></span>
+        <label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" required>
+        <span asp-validation-for="ConfirmPassword" class="error"></span>
+        <p id="signupError" class="error" role="alert"></p>
+        <button type="submit">Create Account</button>
+    </form>
+    <p>Already registered? <a asp-action="Login">Login</a></p>
+</section>

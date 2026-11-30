@@ -1,0 +1,10 @@
+@model Book
+@{ ViewData["Title"] = "Add Book"; }
+<section class="card formcard">
+    <h2>Add Book</h2>
+    <form asp-action="Create"  method="post">
+        <partial name="_BookFields" model="Model" />
+        <button type="submit">Save Book</button>
+    </form>
+    <p><a asp-action="Index">Back to books</a></p>
+</section>

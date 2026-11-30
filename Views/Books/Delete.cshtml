@@ -1,0 +1,10 @@
+@model Book
+@{ ViewData["Title"] = "Delete Book"; }
+<section class="card">
+    <h2>Delete Book</h2>
+    <p>Are you sure you want to delete @Model.Title?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit">Delete Book</button>
+        <a asp-action="Index">Cancel</a>
+    </form>
+</section>
